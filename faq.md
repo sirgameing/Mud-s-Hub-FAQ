@@ -15,4 +15,4 @@ Please include screenshots or message IDs so staff can help faster.
 Mudbot supports slash prefix (for some commands) and the prefix `-` (e.g., `-mbtour`).
 
 ### How do I earn Mudbux?
-Use `-mbtour` to learn how to earn mudbux.
+Use `-mbtour` to learn how to earn mudbux. 
