@@ -1,4 +1,4 @@
-## server
+## Server
 
 ### What is Mud's Hub?
 Mud's Hub is our community Discord server for hanging out, gaming, and getting bot support.
@@ -9,7 +9,7 @@ Make sure to check the [#Guidelines](https://discord.com/channels/96249828261616
 Use `/report` and choose the user and what rule they broke.
 Please include screenshots or message IDs so staff can help faster.
 
-## mudbot
+## Mudbot
 
 ### What is Mudbot's prefix?
 Mudbot supports slash prefix (for some commands) and the prefix `-` (e.g., `-mbtour`).
