@@ -3,222 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mudbot Wiki</title>
+  <title>Mud's Hub & Mudbot FAQ</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #111317; color: #eceff4; line-height: 1.6; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 0.65rem; border-radius: 6px; border: 1px solid #333; background: #1b1f27; color: #fff; font-family: inherit; }
-    input#search { margin: 1rem 0; }
-    .entry { background: #181c23; border: 1px solid #2a303c; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
-    .entry p { white-space: pre-line; }
-    .meta { color: #9aa5b1; font-size: 0.9rem; margin-bottom: 0.5rem; }
-    a.wiki-link, a.contact-link { color: #6cb6ff; text-decoration: underline; }
-    code { background: #242a36; padding: 0.15rem 0.4rem; border-radius: 4px; }
+    :root {
+      --bg: #0f1117;
+      --card: #181b23;
+      --border: #2a2f3d;
+      --text: #e6e8ee;
+      --muted: #9aa3b2;
+      --accent: #5865f2;
+      --accent-hover: #7289da;
+    }
 
-    .feedback-box { margin-top: 2.5rem; background: #181c23; border: 1px solid #2a303c; border-radius: 8px; padding: 1.25rem; }
-    .feedback-box h2 { margin-top: 0; }
-    .warning-text { color: #ff8a80; font-weight: bold; margin-bottom: 1rem; }
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-    .tab-btn { padding: 0.55rem 1rem; border-radius: 6px; border: 1px solid #3a4252; background: #1b1f27; color: #eceff4; cursor: pointer; }
-    .tab-btn.active { background: #2d5a88; border-color: #6cb6ff; color: #fff; }
-    .field { margin-bottom: 0.85rem; }
-    .field label { display: block; margin-bottom: 0.35rem; font-size: 0.95rem; }
-    button.submit-btn { padding: 0.7rem 1.2rem; border-radius: 6px; border: none; background: #3b82f6; color: #fff; font-weight: bold; cursor: pointer; }
-    .status-msg { margin-top: 0.75rem; font-size: 0.95rem; color: #9ae6b4; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    .contact-box { margin-top: 1.5rem; background: #181c23; border: 1px solid #2a303c; border-radius: 8px; padding: 1.25rem; }
-    .contact-box h2 { margin-top: 0; }
-    footer { margin-top: 1.5rem; color: #9aa5b1; font-size: 0.9rem; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1.25rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .server-banner {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .server-banner a {
+      color: var(--accent-hover);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .server-banner a:hover {
+      text-decoration: underline;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .category {
+      background: #13161d;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .category-title {
+      font-size: 1.35rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .question {
+      font-weight: 600;
+      font-size: 1.03rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .q-num {
+      color: var(--accent-hover);
+      margin-right: 0.4rem;
+    }
+
+    .answer {
+      color: #cfd5e2;
+      font-size: 0.94rem;
+      word-wrap: break-word;
+    }
+
+    .answer p + p {
+      margin-top: 0.6rem;
+    }
+
+    .answer strong {
+      color: #ffffff;
+    }
+
+    .answer a {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .answer a:hover {
+      color: #ffffff;
+    }
+
+    .error {
+      background: #2b161a;
+      border: 1px solid #6b2632;
+      color: #ffb4be;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    footer {
+      max-width: 1120px;
+      width: 100%;
+      margin: 3rem auto 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
-  <h1>Mudbot Wiki</h1>
-  <input id="search" type="text" placeholder="Search commands or pages..." />
-  <div id="wiki"></div>
-
-  <section class="feedback-box" id="feedback">
-    <h2>Suggestions &amp; Bug Reports</h2>
-    <p class="warning-text">Warning: If you abuse this box (spam, fake reports, or junk), you will get banned from using the website.</p>
-
-    <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" id="btn-suggestion" onclick="setMode('Suggestion')">Suggestion</button>
-      <button type="button" class="tab-btn" id="btn-bug" onclick="setMode('Bug')">Bug</button>
-    </div>
-
-    <form id="feedback-form">
-      <div class="field">
-        <label for="report-type">Type</label>
-        <select id="report-type" name="type">
-          <option value="Suggestion">Suggestion</option>
-          <option value="Bug">Bug</option>
-        </select>
+  <div class="container">
+    <header>
+      <h1>Frequently Asked Questions</h1>
+      <div class="server-banner">
+        This website is for the Discord server
+        <a href="https://discord.gg/mud" target="_blank" rel="noopener noreferrer">discord.gg/mud</a>
       </div>
+    </header>
 
-      <div class="field">
-        <label for="page-or-cmd">Command or Page Name (optional)</label>
-        <input id="page-or-cmd" name="target" type="text" placeholder="Example: /help or Setup" />
-      </div>
-
-      <div class="field" id="suggestion-field">
-        <label for="suggestion-text">Your Suggestion</label>
-        <textarea id="suggestion-text" rows="4" placeholder="What would you like added or improved?"></textarea>
-      </div>
-
-      <div class="field" id="bug-field" style="display: none;">
-        <label for="bug-text">Bug Details (what happened vs. what you expected)</label>
-        <textarea id="bug-text" rows="4" placeholder="Describe the bug and which page or link had an issue..."></textarea>
-      </div>
-
-      <button type="submit" class="submit-btn">Send to Owner</button>
-      <div class="status-msg" id="status-msg"></div>
-    </form>
-  </section>
-
-  <section class="contact-box" id="contact">
-    <h2>Contact</h2>
-    <p>Mudbot is made for the Discord server <a class="contact-link" href="https://discord.gg/mud" target="_blank" rel="noopener noreferrer">discord.gg/mud</a>.</p>
-    <p>For any inquiries, DM <strong>sirgameing</strong> on Discord.</p>
-  </section>
+    <main id="faq-container">Loading FAQs...</main>
+  </div>
 
   <footer>
-    <p>Copyright (c) 2026 [Your Name or Handle]. All rights reserved.</p>
+    For any help, suggestion or bug, DM <strong>sirgameing</strong> in Discord.
   </footer>
 
   <script>
-    // Optional: paste a form endpoint URL here if you want the form box to send submissions.
-    // Leave empty ("") if you only want users to reach out via discord.gg/mud and sirgameing.
-    const FORM_ENDPOINT = "";
-
-    let entries = [];
-
-    function escapeHtml(str) {
-      return String(str)
+    function formatAnswer(text) {
+      const escaped = text
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+        .replace(/>/g, "&gt;");
 
-    function escapeRegex(str) {
-      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }
+      const withBold = escaped.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
 
-    function linkMentions(text, currentSlug, allEntries) {
-      const targets = allEntries
-        .filter((item) => item.slug !== currentSlug)
-        .flatMap((item) => [item.title, ...(item.aliases || [])])
-        .filter(Boolean)
-        .sort((a, b) => b.length - a.length);
-
-      let safeText = escapeHtml(text);
-      if (!targets.length) return safeText;
-
-      const pattern = new RegExp(`\\b(${targets.map(escapeRegex).join("|")})\\b`, "gi");
-      return safeText.replace(pattern, (match) => {
-        const found = allEntries.find(
-          (item) =>
-            item.slug !== currentSlug &&
-            [item.title, ...(item.aliases || [])].some(
-              (t) => t.toLowerCase() === match.toLowerCase()
-            )
-        );
-        if (!found) return match;
-        return `<a class="wiki-link" href="#${encodeURIComponent(found.slug)}" onclick="focusEntry('${found.slug}')">${escapeHtml(match)}</a>`;
-      });
-    }
-
-    function focusEntry(slug) {
-      const target = document.getElementById("entry-" + slug);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function render(filter = "") {
-      const q = filter.trim().toLowerCase();
-      const container = document.getElementById("wiki");
-      const filtered = entries.filter(
-        (e) =>
-          !q ||
-          e.title.toLowerCase().includes(q) ||
-          (e.category || "").toLowerCase().includes(q) ||
-          (e.description || "").toLowerCase().includes(q)
+      const withNamedLinks = withBold.replace(
+        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
       );
 
-      container.innerHTML = filtered
-        .map(
-          (e) => `
-          <article class="entry" id="entry-${escapeHtml(e.slug)}">
-            <h2>${escapeHtml(e.title)}</h2>
-            <div class="meta">Category: ${escapeHtml(e.category || "General")}${e.usage ? " | Usage: <code>" + escapeHtml(e.usage) + "</code>" : ""}</div>
-            <p>${linkMentions(e.description || "", e.slug, entries)}</p>
-          </article>
-        `
-        )
+      const withAllLinks = withNamedLinks.replace(
+        /(^|[^"'>])(https?:\/\/[^\s<]+)/g,
+        '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>'
+      );
+
+      return withAllLinks
+        .split("\n")
+        .filter(line => line.trim() !== "")
+        .map(line => `<p>${line}</p>`)
         .join("");
     }
 
-    function setMode(mode) {
-      const select = document.getElementById("report-type");
-      const btnSug = document.getElementById("btn-suggestion");
-      const btnBug = document.getElementById("btn-bug");
-      const sugField = document.getElementById("suggestion-field");
-      const bugField = document.getElementById("bug-field");
+    function renderSection(title, badgeText, items) {
+      const safeItems = items || [];
+      const listHtml = safeItems.length
+        ? safeItems
+            .map((item, index) => `
+              <div class="faq-item">
+                <div class="question">
+                  <span class="q-num">${index + 1}.</span>${item.q}
+                </div>
+                <div class="answer">${formatAnswer(item.a)}</div>
+              </div>
+            `)
+            .join("")
+        : `<p style="color: var(--muted);">No questions added yet.</p>`;
 
-      select.value = mode;
-      const isBug = mode === "Bug";
-      btnBug.classList.toggle("active", isBug);
-      btnSug.classList.toggle("active", !isBug);
-      bugField.style.display = isBug ? "block" : "none";
-      sugField.style.display = isBug ? "none" : "block";
+      return `
+        <section class="category">
+          <h2 class="category-title">
+            <span>${title}</span>
+            <span class="badge">${badgeText}</span>
+          </h2>
+          ${listHtml}
+        </section>
+      `;
     }
 
-    document.getElementById("report-type").addEventListener("change", (e) => setMode(e.target.value));
-
-    document.getElementById("feedback-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const mode = document.getElementById("report-type").value;
-      const target = document.getElementById("page-or-cmd").value.trim();
-      const message = (mode === "Bug"
-        ? document.getElementById("bug-text").value
-        : document.getElementById("suggestion-text").value
-      ).trim();
-      const status = document.getElementById("status-msg");
-
-      if (!message) {
-        status.textContent = "Please type your " + mode.toLowerCase() + " before sending.";
-        return;
-      }
-
-      if (!FORM_ENDPOINT) {
-        status.textContent = "Direct form submission isn't active here—please join discord.gg/mud or DM sirgameing on Discord.";
-        return;
-      }
-
+    async function loadFAQ() {
+      const container = document.getElementById("faq-container");
       try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ type: mode, target, message })
-        });
-        if (!res.ok) throw new Error("Request failed");
-        e.target.reset();
-        setMode(mode);
-        status.textContent = mode + " sent privately to the site owner.";
-      } catch {
-        status.textContent = "Could not send right now. You can also DM sirgameing on Discord.";
+        const res = await fetch("./faq.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        container.innerHTML = `
+          <div class="split-grid">
+            ${renderSection("Mud's Hub", "Server", data.server)}
+            ${renderSection("Mudbot", "Bot", data.mudbot)}
+          </div>
+        `;
+      } catch (err) {
+        container.innerHTML = `
+          <div class="error">
+            Could not load <strong>faq.json</strong>. Make sure both files are in the same folder and hosted via GitHub Pages, and check that your JSON syntax has no missing commas or quotes.
+          </div>
+        `;
       }
-    });
+    }
 
-    fetch("commands.json")
-      .then((res) => res.json())
-      .then((data) => {
-        entries = Array.isArray(data) ? data : [];
-        render();
-        if (location.hash) focusEntry(decodeURIComponent(location.hash.slice(1)));
-      })
-      .catch(() => {
-        document.getElementById("wiki").innerHTML = "<p>Could not load commands.json yet. Check that commands.json is valid JSON.</p>";
-      });
-
-    document.getElementById("search").addEventListener("input", (e) => render(e.target.value));
+    loadFAQ();
   </script>
 </body>
 </html>
