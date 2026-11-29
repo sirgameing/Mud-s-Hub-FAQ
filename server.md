@@ -18,7 +18,7 @@ Please include **screenshots** or **message links** so staff can help faster.
 - Chat **actively** in [#general](https://discord.com/channels/962498282616160338/962498283211722834) to earn **XP** and **level up**.
 
 ### How do I check my rank?
-- Use the `-rank` command to view your ****current level**.
+- Use the `-rank` command to view your **current level**.
 
 ### How do I apply for Mild Content access?
 - Reach **Level 10** and apply [here](https://dyno.gg/form/ac45a497) (must be at least **15 years old**).
