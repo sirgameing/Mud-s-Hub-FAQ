@@ -8,26 +8,26 @@ Make sure to check the [#Guidelines](https://discord.com/channels/96249828261616
 - Use `/report` and choose the user and what rule they broke.
 Please include **screenshots** or **message links** so staff can help faster.
 
-## How do I become a Moderator?
+### How do I become a Moderator?
 - Follow the server [#Guidelines](https://discord.com/channels/962498282616160338/978596103559729152), reach **Level 30** and apply [here](https://dyno.gg/form/beac0081).
 
-## Is swearing allowed?
+### Is swearing allowed?
 - Yes, as long as you don't **overuse** it or use it to **harass anyone**.
 
-## How do I level up?
+### How do I level up?
 - Chat **actively** in [#general](https://discord.com/channels/962498282616160338/962498283211722834) to earn **XP** and **level up**.
 
-## How do I check my rank?
+### How do I check my rank?
 - Use the `-rank` command to view your ****current level**.
 
-## How do I apply for Mild Content access?
+### How do I apply for Mild Content access?
 - Reach **Level 10** and apply [here](https://dyno.gg/form/ac45a497) (must be at least **15 years old**).
 
-## What is the Mud's Hub support server link?
+### What is the Mud's Hub support server link?
 - [Mud's Hub Support](https://discord.gg/YC7qPPfHDy).
 
-## What is Mud's Roblox group link?
+### What is Mud's Roblox group link?
 - [Mud's Hub](https://www.roblox.com/communities/4046459/Mud-s-Hub#!/about).
 
-## What is Mud's Advent Calender server link?
+### What is Mud's Advent Calender server link?
 - [Mud's Advent Calender](https://discord.gg/A5uxMzk6pr).
