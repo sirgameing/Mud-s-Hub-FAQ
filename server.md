@@ -31,3 +31,9 @@ Please include **screenshots** or **message links** so staff can help faster.
 
 ### What is Mud's Advent Calender server link?
 - [Mud's Advent Calender](https://discord.gg/A5uxMzk6pr).
+
+### How do I check my punishments?
+- Use `-p` / `-punishment` / `-punishments` to check your **current punishments**.
+
+### How do I check the level perks?
+- You can view all level perks [here](https://discord.com/channels/962498282616160338/962558622502625321/1462509929591210227) or by using `-milestones` / `-milestone` in [#commands](https://discord.com/channels/962498282616160338/962524314261934180).
