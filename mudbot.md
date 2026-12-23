@@ -32,3 +32,6 @@
 
 ### How do I buy something from the shop?
 - To buy something from the shop, simply **open an economy ticket** [here](https://discord.com/channels/962498282616160338/962558622502625321/1462510185133375823) and let staff know what you want to purchase. Just make sure you have the **enough MudBux** required to buy it, otherwise you won't be able to buy it. *(Note: You don't need to open a ticket for **bank plans**. Use `-bank-plan` or `-plan` in [#commands](https://discord.com/channels/962498282616160338/962524314261934180) instead.)*
+
+### What is Mudbux?
+- **Mudbux** is our server's virtual currency. You can earn it through commands and gamenights, then use it to **gamble**, **buy XP**, **enter Robux contests**, **open lootboxes** for extra rewards, **unlock commands**, or save it up to **climb the leaderboard**. Get strated by using `-mbtour` in [#commands](https://discord.com/channels/962498282616160338/962524314261934180).
